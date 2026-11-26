@@ -1,0 +1,33 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: true
+          use-mathlib-cache: true
+
+      - name: Check for sorry and custom axioms
+        run: |
+          if grep -rnE "\bsorry\b|\badmit\b" KolmogorovArnold KolmogorovArnold.lean; then
+            echo "Found sorry or admit!"
+            exit 1
+          fi
+          if grep -rnE "^\s*axiom\b" KolmogorovArnold KolmogorovArnold.lean; then
+            echo "Found custom axiom!"
+            exit 1
+          fi
+
+      - name: Audit axioms of main theorems
+        run: |
+          printf 'import KolmogorovArnold\n#print axioms KolmogorovArnold.kolmogorov_arnold_lorentz\n#print axioms KolmogorovArnold.kolmogorov_arnold_unitCube\n#print axioms KolmogorovArnold.kolmogorov_arnold_classical\n#print axioms KolmogorovArnold.kolmogorov_arnold_box\n' | lake env lean --stdin
