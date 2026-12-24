@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KolmogorovArnoldRepresentation.lorentz",
+    "KolmogorovArnoldRepresentation.unit_cube",
+    "KolmogorovArnoldRepresentation.classical",
+    "KolmogorovArnoldRepresentation.box"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

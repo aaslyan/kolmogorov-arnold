@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Kolmogorov–Arnold representation theorem (Lorentz single-outer-function form)"
+  description: >-
+    A complete Lean 4 and Mathlib formalization of the Kolmogorov–Arnold superposition
+    theorem in G. G. Lorentz's strengthened form with a single continuous outer function,
+    following J.-P. Kahane's 1975 Baire-category proof. For every n ≥ 1 there are universal
+    positive weights λ_1, …, λ_n summing to 1 and 2n + 1 universal continuous strictly
+    increasing inner functions φ_q : [0, 1] → [0, 1] such that every continuous
+    f : [0, 1]^n → ℝ can be written f(x) = Σ_q g(Σ_p λ_p φ_q(x_p)) with one continuous
+    g : ℝ → ℝ. Corollaries cover functions on ℝ^n continuous on the unit cube (with inner
+    and outer functions continuous on all of ℝ), Kolmogorov's 1957 form for every n
+    (including n = 0), and arbitrary nondegenerate compact boxes. The proof builds the
+    complete metric space of (2n + 1)-tuples of nondecreasing continuous maps of [0, 1],
+    shows that the tuples admitting the required approximation of a given f form a dense
+    open set, and applies the Baire category theorem over a countable dense set of
+    functions; weights are taken rationally independent, and a pigeonhole covering lemma
+    places each point in good grid cubes for at least n + 1 of the 2n + 1 shifted grids.
+  authors:
+    - "Ara Aslyan"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ara Aslyan"
+
+classification:
+  arxiv: ["math.CA", "math.GN"]
+  msc2020: ["26B40", "41A30", "54E52"]
+
+sources:
+  - title: "On the representation of continuous functions of many variables by superposition of continuous functions of one variable and addition"
+    authors:
+      - "A. N. Kolmogorov"
+    type: "article"
+    location: "Doklady Akademii Nauk SSSR 114 (1957), 953–956"
+    relationship: "formalizes"
+    note: "The classical superposition theorem, formalized as KolmogorovArnoldRepresentation.classical."
+  - title: "Metric entropy, widths, and superpositions of functions"
+    authors:
+      - "G. G. Lorentz"
+    type: "article"
+    location: "American Mathematical Monthly 69 (1962), 469–485"
+    relationship: "formalizes"
+    note: "The strengthening with weights λ_p and a single outer function g, formalized as KolmogorovArnoldRepresentation.lorentz."
+  - title: "Sur le théorème de superposition de Kolmogorov"
+    authors:
+      - "J.-P. Kahane"
+    type: "article"
+    location: "Journal of Approximation Theory 13 (1975), 229–234"
+    relationship: "formalizes"
+    note: "The Baire-category proof that the development follows."
+  - title: "On functions of three variables"
+    authors:
+      - "V. I. Arnold"
+    type: "article"
+    location: "Doklady Akademii Nauk SSSR 114 (1957), 679–681"
+    relationship: "background"
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized in full: the Lorentz single-outer-function form on [0, 1]^n for n ≥ 1, its
+    version for functions on ℝ^n continuous on the unit cube, Kolmogorov's 1957 form for all
+    n, and the version on any nondegenerate compact box. The advertised statements require
+    the weights only to be positive and to sum to 1; the development additionally proves
+    them rationally independent but does not advertise that property. Not formalized:
+    Sprecher's refinements (a single inner function with shifts), quantitative or
+    Hölder/Lipschitz regularity of the inner functions, and explicit or constructive
+    choices of inner functions; the inner functions are obtained by the Baire category
+    theorem.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Google Antigravity"
+      tool_setup: >-
+        The Lean code was written by AI agents in Google Antigravity working directly in the
+        repository (editing files and running lake build), under the author's direction.
+        The specific model versions used were not recorded.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine, with cloud-hosted models"
+      prompting_notes: "not recorded"
+  spend_usd: "not tracked"
+  notes: >-
+    The author chose the result and the form of the statements (Lorentz's single-outer-function
+    version, with the classical and box corollaries), guided the agent through the proof
+    development, and reviewed the advertised statements in Challenge.lean against the cited
+    sources. The agent wrote the Lean proofs. Correctness of the proofs rests on the Lean
+    kernel and Comparator, not on review.
+
+fidelity:
+  divergences: >-
+    The inner functions of the Lorentz form map [0, 1] into [0, 1] and are bundled as
+    continuous maps on Set.Icc 0 1; the ℝ^n versions extend them to continuous strictly
+    increasing functions on ℝ. In Kolmogorov's form the n = 0 case is included and is
+    trivial. Rational independence of the weights is proved internally but omitted from
+    the advertised statements. No other divergences known.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The four advertised statements in Challenge.lean were compared against Kolmogorov
+    (1957), Lorentz (1962) and Kahane (1975). Solution.lean proves each by the
+    corresponding theorem of KolmogorovArnold/Theorem.lean; Comparator confirms identical
+    statements and that only propext, Quot.sound and Classical.choice are used.
+
+alignment:
+  namespace: "KolmogorovArnoldRepresentation"
+  statements:
+    - source: "Lorentz (1962); Kahane (1975), main theorem"
+      lean: "KolmogorovArnoldRepresentation.lorentz"
+      module: "Challenge"
+      status: "proved"
+      note: "Single outer function g, universal weights and inner functions, on [0, 1]^n, n ≥ 1."
+    - source: "Lorentz (1962), stated for functions on ℝ^n continuous on the unit cube"
+      lean: "KolmogorovArnoldRepresentation.unit_cube"
+      module: "Challenge"
+      status: "proved"
+      note: "Inner and outer functions continuous on all of ℝ; equality holds on [0, 1]^n."
+    - source: "Kolmogorov (1957), main theorem"
+      lean: "KolmogorovArnoldRepresentation.classical"
+      module: "Challenge"
+      status: "proved"
+      note: "Outer functions Φ_q depend on f; inner functions ψ_{q,p} are universal. All n, including n = 0."
+    - source: "Affine rescaling of the Lorentz form to a compact box"
+      lean: "KolmogorovArnoldRepresentation.box"
+      module: "Challenge"
+      status: "proved"
+      note: "Any box ∏_p [a_p, b_p] with a_p < b_p, n ≥ 1."
+
+acknowledgements: "Built on Mathlib."
