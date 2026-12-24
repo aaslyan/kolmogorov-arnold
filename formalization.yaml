@@ -80,21 +80,26 @@ automation:
       models: []
       framework: "Google Antigravity"
       tool_setup: >-
-        The Lean code was written by AI agents in Google Antigravity working directly in the
-        repository (editing files and running lake build), under the author's direction.
-        The specific model versions used were not recorded.
+        The Lean code was written by AI agents in Google Antigravity working directly in the repository (editing files and running lake build), under the author's direction. The specific model versions used were not recorded.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine, with cloud-hosted models"
       prompting_notes: "not recorded"
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Used for the Palomar packaging only: the agent added the Palomar statement files (Challenge.lean restating the four main theorems verbatim, Solution.lean, comparator.json, this metadata) and ran the Comparator check, under the author's
+        direction.
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation for builds and Comparator, with a cloud-hosted model"
+      prompting_notes: "n/a"
   spend_usd: "not tracked"
   notes: >-
-    The author chose the result and the form of the statements (Lorentz's single-outer-function
-    version, with the classical and box corollaries), guided the agent through the proof
-    development, and reviewed the advertised statements in Challenge.lean against the cited
-    sources. The agent wrote the Lean proofs. Correctness of the proofs rests on the Lean
-    kernel and Comparator, not on review.
+    The author chose the result and the form of the statements (Lorentz's single-outer-function version, with the classical and box corollaries), guided the agent through the proof development. The agent wrote the Lean proofs. Correctness of the proofs rests on the Lean kernel and Comparator, not on review.
 
 fidelity:
   divergences: >-
@@ -109,7 +114,7 @@ review:
   reviewers:
     - "none"
   notes: >-
-    The four advertised statements in Challenge.lean were compared against Kolmogorov
+    The four advertised statements in Challenge.lean were compared during preparation against Kolmogorov
     (1957), Lorentz (1962) and Kahane (1975). Solution.lean proves each by the
     corresponding theorem of KolmogorovArnold/Theorem.lean; Comparator confirms identical
     statements and that only propext, Quot.sound and Classical.choice are used.
